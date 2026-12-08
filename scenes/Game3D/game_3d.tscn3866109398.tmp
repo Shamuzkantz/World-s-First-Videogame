@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://w7nj100nlr3x"]
+
+[ext_resource type="Script" uid="uid://d3r8q68fhug32" path="res://scenes/Game3D/game_3d.gd" id="1_gnoxd"]
+[ext_resource type="PackedScene" uid="uid://bndb3gcacclpq" path="res://scenes/Game3D/ball_3d.tscn" id="2_r01vp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_naw73"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_585bf"]
+sky_material = SubResource("ProceduralSkyMaterial_naw73")
+
+[sub_resource type="Environment" id="Environment_xvq72"]
+background_mode = 2
+sky = SubResource("Sky_585bf")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7i21o"]
+size = Vector3(10, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_naw73"]
+size = Vector3(10, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_naw73"]
+size = Vector3(0.1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_585bf"]
+size = Vector3(0.1, 0.5, 1)
+
+[node name="World3D" type="Node3D" unique_id=1270438463]
+script = ExtResource("1_gnoxd")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2072340206]
+environment = SubResource("Environment_xvq72")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=786545379]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1342562268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 5)
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1442116323]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=559306417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+mesh = SubResource("BoxMesh_7i21o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=127660561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("BoxShape3D_naw73")
+
+[node name="net" type="StaticBody3D" parent="." unique_id=1436735922]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="net" unique_id=178096584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_naw73")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="net" unique_id=108677005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_585bf")
+
+[node name="Ball3D" parent="." unique_id=475861437 instance=ExtResource("2_r01vp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)

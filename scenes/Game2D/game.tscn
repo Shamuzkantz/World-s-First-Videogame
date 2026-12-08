@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bsadxoom64gwv"]
+
+[ext_resource type="Script" uid="uid://j041poxy1me" path="res://scenes/Game2D/game.gd" id="1_ngmau"]
+[ext_resource type="PackedScene" uid="uid://w4ycvan0on7d" path="res://scenes/Game2D/ball.tscn" id="2_gkadu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7i21o"]
+size = Vector2(500, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
+size = Vector2(5, 40)
+
+[node name="Game" type="Node2D" unique_id=803485605 node_paths=PackedStringArray("ball")]
+script = ExtResource("1_ngmau")
+ball = NodePath("Ball")
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=376413018]
+position = Vector2(320, 280)
+collision_layer = 2
+
+[node name="collision" type="CollisionShape2D" parent="floor" unique_id=869902816]
+shape = SubResource("RectangleShape2D_7i21o")
+
+[node name="ColorRect" type="ColorRect" parent="floor" unique_id=413957052]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -2.5
+offset_right = 250.0
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)
+
+[node name="net" type="StaticBody2D" parent="." unique_id=24659893]
+position = Vector2(320, 260)
+collision_layer = 2
+
+[node name="collision" type="CollisionShape2D" parent="net" unique_id=840745234]
+shape = SubResource("RectangleShape2D_rwgxs")
+
+[node name="ColorRect" type="ColorRect" parent="net" unique_id=1940535216]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -20.0
+offset_right = 2.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 1)
+
+[node name="Ball" parent="." unique_id=1670858191 instance=ExtResource("2_gkadu")]
+position = Vector2(320, 120)

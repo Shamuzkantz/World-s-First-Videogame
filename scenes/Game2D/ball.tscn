@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://w4ycvan0on7d"]
+
+[ext_resource type="Script" uid="uid://pmlysjhs6heo" path="res://scenes/Game2D/ball.gd" id="1_p06x1"]
+[ext_resource type="Texture2D" uid="uid://kmx56xjrinoo" path="res://assets/Game2D/ball.png" id="2_p06x1"]
+
+[sub_resource type="Curve" id="Curve_4dx81"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4dx81"]
+radius = 8.0
+
+[node name="Ball" type="CharacterBody2D" unique_id=1670858191 node_paths=PackedStringArray("trail")]
+collision_mask = 2
+script = ExtResource("1_p06x1")
+trail = NodePath("Sprite2D/trail")
+metadata/_custom_type_script = "uid://pmlysjhs6heo"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1168310494]
+texture = ExtResource("2_p06x1")
+
+[node name="trail" type="Line2D" parent="Sprite2D" unique_id=403027342]
+top_level = true
+width = 8.0
+width_curve = SubResource("Curve_4dx81")
+default_color = Color(0, 1, 0, 1)
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=2049160029]
+shape = SubResource("CircleShape2D_4dx81")

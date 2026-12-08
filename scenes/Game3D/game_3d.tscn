@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://w7nj100nlr3x"]
+
+[ext_resource type="Script" uid="uid://d3r8q68fhug32" path="res://scenes/Game3D/game_3d.gd" id="1_gnoxd"]
+[ext_resource type="Texture2D" uid="uid://vo8sjq42j5uk" path="res://assets/Game3D/qwantani_night_puresky_4k.hdr" id="2_78ec7"]
+[ext_resource type="PackedScene" uid="uid://bndb3gcacclpq" path="res://scenes/Game3D/ball_3d.tscn" id="2_r01vp"]
+[ext_resource type="Script" uid="uid://cqy7qvgea0nwc" path="res://scenes/Game3D/game_3d_canvas_layer.gd" id="3_h02xi"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_h02xi"]
+panorama = ExtResource("2_78ec7")
+energy_multiplier = 0.2
+
+[sub_resource type="Sky" id="Sky_585bf"]
+sky_material = SubResource("PanoramaSkyMaterial_h02xi")
+
+[sub_resource type="Environment" id="Environment_xvq72"]
+background_mode = 2
+sky = SubResource("Sky_585bf")
+sky_rotation = Vector3(4.569272, -0.02617994, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utkgu"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7i21o"]
+material = SubResource("StandardMaterial3D_utkgu")
+size = Vector3(10, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_naw73"]
+size = Vector3(10, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h02xi"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_naw73"]
+material = SubResource("StandardMaterial3D_h02xi")
+size = Vector3(0.1, 0.75, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h02xi"]
+size = Vector3(0.1, 0.75, 1)
+
+[sub_resource type="Gradient" id="Gradient_h02xi"]
+colors = PackedColorArray(0, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_78ec7"]
+gradient = SubResource("Gradient_h02xi")
+width = 100
+height = 2
+fill_from = Vector2(1, 1)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_5kf1k"]
+colors = PackedColorArray(0, 1, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hhmgk"]
+gradient = SubResource("Gradient_5kf1k")
+width = 100
+height = 2
+fill_from = Vector2(0, 1)
+fill_to = Vector2(1, 1)
+
+[node name="Game3D" type="Node3D" unique_id=1270438463 node_paths=PackedStringArray("ball_3d", "game_3d_canvas_layer")]
+script = ExtResource("1_gnoxd")
+ball_3d = NodePath("Ball3D")
+game_3d_canvas_layer = NodePath("Game3DCanvasLayer")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1033878452]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2072340206]
+environment = SubResource("Environment_xvq72")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1342562268]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1442116323]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=559306417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+mesh = SubResource("BoxMesh_7i21o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=127660561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+shape = SubResource("BoxShape3D_naw73")
+
+[node name="net" type="StaticBody3D" parent="." unique_id=1436735922]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="net" unique_id=178096584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("BoxMesh_naw73")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="net" unique_id=1071729081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("BoxShape3D_h02xi")
+
+[node name="Ball3D" parent="." unique_id=475861437 instance=ExtResource("2_r01vp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="Game3DCanvasLayer" type="CanvasLayer" parent="." unique_id=207004604 node_paths=PackedStringArray("player_0_impact_direction", "player_1_impact_direction")]
+script = ExtResource("3_h02xi")
+player_0_impact_direction = NodePath("Control/MarginContainer/player_0_impact_direction")
+player_1_impact_direction = NodePath("Control/MarginContainer/player_1_impact_direction")
+
+[node name="Control" type="Control" parent="Game3DCanvasLayer" unique_id=762499351]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Game3DCanvasLayer/Control" unique_id=1225620440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="player_0_impact_direction" type="TextureProgressBar" parent="Game3DCanvasLayer/Control/MarginContainer" unique_id=566881927]
+modulate = Color(1, 1, 1, 0.5882353)
+custom_minimum_size = Vector2(100, 2)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+texture_progress = SubResource("GradientTexture2D_78ec7")
+
+[node name="player_1_impact_direction" type="TextureProgressBar" parent="Game3DCanvasLayer/Control/MarginContainer" unique_id=1017612286]
+modulate = Color(1, 1, 1, 0.5882353)
+custom_minimum_size = Vector2(100, 2)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+fill_mode = 1
+texture_progress = SubResource("GradientTexture2D_hhmgk")
